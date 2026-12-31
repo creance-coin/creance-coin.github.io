@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your purses | Creance</title>
+<meta name="description" content="Open a purse of test dollars for your agent, set how much it can pay in a day, and take the rest back.">
+<link rel="canonical" href="https://creance-coin.github.io/keeper.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="slab">
+  <div class="container slab__row">
+    <a class="mark" href="./">Creance</a>
+    <nav aria-label="Main">
+      <a href="./#risks">Risks</a>
+      <a href="https://github.com/creance-coin/creance">Code</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container keep">
+  <div class="keep__head">
+    <h1>Your purses</h1>
+    <div class="keep__who">
+      <p id="who">Test network only, with test money.</p>
+      <button class="btn btn--primary" id="connect" type="button">Connect a wallet</button>
+    </div>
+  </div>
+  <p class="keep__say" id="say" role="status"></p>
+
+  <section id="held" hidden aria-label="Purses you hold"></section>
+
+  <form class="open" id="open" novalidate>
+    <h2>Open a purse</h2>
+    <div class="open__fields">
+      <label class="wide">Your agent’s address
+        <input id="agent" name="agent" type="text" autocomplete="off" spellcheck="false" placeholder="0x">
+      </label>
+      <label>Payments a day
+        <input id="payments" name="payments" type="number" inputmode="numeric" min="1" max="4294967295" step="1" value="20">
+      </label>
+      <label>The most each can be, in dollars
+        <input id="most" name="most" type="number" inputmode="decimal" min="0.000001" step="any" value="0.10">
+      </label>
+    </div>
+    <p class="open__sum">Your agent can pay out at most <strong id="total" class="num">$2.00</strong> a day.</p>
+    <button class="btn" id="go" type="submit" disabled>Open it</button>
+    <p class="open__note">Use a key made for this agent alone. Test ether pays the network’s fee, and test dollars come from <a href="https://faucet.circle.com/">Circle’s faucet</a>.</p>
+  </form>
+</main>
+
+<template id="purse">
+  <article class="purse">
+    <div class="purse__top">
+      <h2 class="purse__sum num"></h2>
+      <p class="purse__today"></p>
+    </div>
+    <dl class="purse__facts">
+      <div><dt>Purse</dt><dd class="purse__at"></dd></div>
+      <div><dt>Agent</dt><dd class="purse__agent"></dd></div>
+      <div><dt>The line</dt><dd class="purse__line"></dd></div>
+    </dl>
+    <div class="purse__keys">
+      <form class="purse__form" data-act="fund" novalidate>
+        <label>Put in, in dollars <input name="amount" type="number" inputmode="decimal" min="0.000001" step="any" value="1"></label>
+        <button class="btn" type="submit">Put it in</button>
+      </form>
+      <form class="purse__form" data-act="line" novalidate>
+        <label>Payments a day <input name="payments" type="number" inputmode="numeric" min="0" step="1"></label>
+        <label>The most each <input name="most" type="number" inputmode="decimal" min="0" step="any"></label>
+        <button class="btn" type="submit">Set the line</button>
+      </form>
+      <button class="btn purse__recall" type="button">Recall everything</button>
+    </div>
+  </article>
+</template>
+<script type="module" src="keeper.js"></script>
+</body>
+</html>

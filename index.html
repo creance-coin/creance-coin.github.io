@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creance: money for an AI agent, on a line you hold</title>
+<meta name="description" content="A dollar purse and an ether-backed coin for AI agents. You set how much they can pay in a day, and you can take the rest back. Test network only.">
+<link rel="canonical" href="https://creance-coin.github.io/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Creance: money for an AI agent, on a line you hold">
+<meta property="og:description" content="You set how much your agent can pay in a day, and you can take the rest back. Test network only.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://creance-coin.github.io/">
+<meta property="og:image" content="https://creance-coin.github.io/card.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="slab">
+  <div class="container slab__row">
+    <a class="mark" href="./">Creance</a>
+    <nav aria-label="Main">
+      <a href="#run">A real run</a>
+      <a href="#risks">Risks</a>
+      <a href="https://github.com/creance-coin/creance">Code</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero container">
+  <div class="hero__say">
+    <h1>Give your agent money on a line.</h1>
+    <p class="lead">You set the limit. You can take the rest back.</p>
+    <p class="hero__go"><a class="btn btn--primary" href="keeper.html">Open a purse</a></p>
+  </div>
+
+  <div class="try" id="try" data-slot="line">
+    <svg class="cord" viewBox="0 0 640 196" aria-hidden="true" focusable="false">
+      <line class="cord__post" x1="34" y1="14" x2="34" y2="192"/>
+      <path class="cord__line" id="cord" d="M34 34 Q 317 320 600 34"/>
+      <circle class="cord__ring" id="ring" cx="606" cy="34" r="9"/>
+    </svg>
+    <ol class="cells" id="cells" aria-label="Today's payments">
+      <li>1</li><li>2</li><li>3</li><li>4</li><li>5</li>
+    </ol>
+    <p class="try__left"><span class="try__sum num" id="sum">$50</span> <span id="word" role="status">in the purse. No payments yet today.</span></p>
+    <div class="try__keys">
+      <button type="button" class="key" data-do="pay">Pay $4</button>
+      <button type="button" class="key" data-do="big">Pay $40</button>
+      <button type="button" class="key" data-do="day">Next day</button>
+      <button type="button" class="key" data-do="recall">Recall</button>
+    </div>
+    <p class="try__note">Try it with pretend money: five payments a day, up to $5 each.</p>
+  </div>
+</section>
+
+<section class="plain fibre">
+  <div class="container">
+    <p class="statement">Creance isn’t an investment. Each coin is worth the ether behind it, and nobody should expect it to go up in value.</p>
+    <div class="plain__side">
+      <p>It runs on a test network only, with test money.</p>
+      <p>A creance is the cord a falconer holds while a young bird learns to fly free. Say it “KREE-ence”.</p>
+    </div>
+  </div>
+</section>
+
+<section class="run container" id="run">
+  <div class="run__head">
+    <h2>An agent, a shop and a cheat</h2>
+    <p>December 31, 2026, on the Base Sepolia test network. The shop was set up for this test. It charges through x402, a common way for sites to bill agents.</p>
+  </div>
+  <table class="book">
+    <thead><tr><th scope="col">What happened</th><th scope="col" class="num">Amount</th><th scope="col">Outcome</th></tr></thead>
+    <tbody>
+      <tr><td>A purse opens: three payments a day, 10 cents at most</td><td class="num"></td><td><a href="https://sepolia.basescan.org/tx/0x2b59748deecc4394dd629a497dd13ae671c6a129e84570d43690222dc6c979d3">Opened</a></td></tr>
+      <tr><td>Money goes in</td><td class="num">$1.00</td><td><a href="https://sepolia.basescan.org/tx/0xa33eab33000baa2ba7200c5398cb9e628ff0d1d16f322c4b1c36647b90148296">Received</a></td></tr>
+      <tr class="no"><td>The agent signs a payment that’s too big</td><td class="num">$0.50</td><td>Refused</td></tr>
+      <tr class="no"><td>The agent signs payment number four</td><td class="num">$0.05</td><td>Refused</td></tr>
+      <tr><td>The agent pays the shop, three times</td><td class="num">$0.15</td><td><a href="https://sepolia.basescan.org/tx/0x3866eaa1bfa8a706741099c8314590e8a6c1f43a28ed3323858454ea4bb13045">First</a>, <a href="https://sepolia.basescan.org/tx/0x3ac16d5395850d9596798b83951e907a7f1974af3e9b85421594ebd31aa71f9e">second</a>, <a href="https://sepolia.basescan.org/tx/0xf10cff24e8313576b28af704274ff4fbc5f10e5c02a690395ff86a2d7ed2639f">third</a></td></tr>
+      <tr><td>The keeper recalls the rest</td><td class="num">$0.85</td><td><a href="https://sepolia.basescan.org/tx/0x17e5acbc1d9ffde09a4dd2c53eb5d93a7b6da42382b3c369a14d60fa3a8aa5cb">Returned</a></td></tr>
+    </tbody>
+  </table>
+  <p class="book__after">Both refusals came from the shop’s payment service, which asks the purse before it sends anything. The agent also paid this shop in CREA, <a href="https://sepolia.basescan.org/tx/0xd6e7773dd5ab640635aed5896d9078e957b7ab09564c2b321c6592aca6220577">once</a> and <a href="https://sepolia.basescan.org/tx/0xea06afe583d5c7bfddf37228d3ea9bd896bdae24df4d7d652585facf3130fe92">again</a>. A third payment would have passed its line for the day, and was refused.</p>
+</section>
+
+<section class="kinds container">
+  <h2>Hold dollars or ether</h2>
+  <div class="kinds__pair">
+    <div>
+      <h3>The purse holds USDC</h3>
+      <p>You choose how many payments your agent can make in a day, and the most each can be.</p>
+      <p>USDC’s issuer can freeze USDC, and nothing in the contract can stop that.</p>
+    </div>
+    <div>
+      <h3>The coin, CREA, holds ether</h3>
+      <p>Put ether in and get coins. Hand them back and get the same ether out. You choose the most your agent can pay in a day.</p>
+      <p>Its dollar value moves with ether.</p>
+    </div>
+  </div>
+</section>
+
+<section class="code">
+  <div class="container code__row">
+    <div>
+      <h2>Works with your x402 client</h2>
+      <p>The purse takes the place of the usual payment scheme. Shops change nothing.</p>
+    </div>
+    <pre tabindex="0" aria-label="JavaScript example"><code>import { PurseScheme } from "creance";
+
+const client = x402Client.fromConfig({
+  schemes: [{
+    network: "eip155:84532",
+    client: new PurseScheme({ purse, agent, client: chain }),
+  }],
+  spendControls: false, // the purse holds the limits
+});
+
+const pay = wrapFetchWithPayment(fetch, client);
+await pay("https://shop.example/report");</code></pre>
+  </div>
+</section>
+
+<section class="risks container" id="risks">
+  <h2>What can still go wrong</h2>
+  <dl class="rows">
+    <div><dt>Someone steals the agent’s key</dt><dd>They can pay themselves up to the limit every day until you recall.</dd></div>
+    <div><dt>You lose your own key</dt><dd>Nobody can recall the money for you.</dd></div>
+    <div><dt>You sign a tie to someone else</dt><dd>A tie puts your account on their line for good, and they can take every coin in it.</dd></div>
+    <div><dt>The code is wrong</dt><dd>No outside auditor has reviewed it. The coin has a <a href="https://github.com/creance-coin/creance#what-has-been-checked">machine-checked proof</a> that every coin has its ether and that the limit holds. The rest of the coin, and the whole purse, has only been tested.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__row">
+    <div>
+      <h2>Who is behind it</h2>
+      <p>Creance is one person’s independent project. There is no company or team behind it. No outside auditor has reviewed it. It runs on a test network only, with test money. Nobody runs the contracts: they have no owner, and nobody can change them, pause them or get your money back for you.</p>
+    </div>
+    <div class="foot__links">
+      <p>Questions and problems: <a href="https://github.com/creance-coin/creance/issues">github.com/creance-coin/creance/issues</a>. To report a security hole privately, use the <a href="https://github.com/creance-coin/creance/security">Security tab</a> of the same repository.</p>
+    </div>
+  </div>
+</footer>
+<script src="line.js"></script>
+</body>
+</html>

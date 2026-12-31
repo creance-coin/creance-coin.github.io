@@ -1,0 +1,12 @@
+{
+  "name": "creance-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild keeper.src.js --bundle --minify --format=esm --target=es2022 --outfile=keeper.js"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "viem": "2.58.18"
+  }
+}
